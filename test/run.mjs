@@ -25,6 +25,8 @@ for (const file of [
   'toolbar.test.mjs',
   'input.test.mjs',
   'tooltip.test.mjs',
+  'bridge.test.mjs',
+  'host-030.test.mjs',
   'tooltip.render.test.mjs',
   'delay.test.mjs',
   'render.test.mjs',

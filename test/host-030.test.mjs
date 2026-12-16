@@ -96,4 +96,13 @@ assert.ok(
   "the page's counter must be hidden",
 );
 
+/* ------------------------------------------------------------------ *
+ * The Host writes a registry install as `name@version`.
+ * ------------------------------------------------------------------ */
+
+assert.ok(
+  source.includes('if (/^[^@/\\s]+@[^:/\\s]+$/.test(source)) return \'\';'),
+  'a registry install must not be refused',
+);
+
 console.log('host 0.3: all checks passed');

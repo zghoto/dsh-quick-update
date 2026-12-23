@@ -42,7 +42,7 @@ dsh plugin add /path/to/dsh-quick-update
 
 ## 要求
 
-- DeepSeek Harness 0.2.x（使用官方 `pluginManager` remote 与页面 `data-*` 钩子）
+- DeepSeek Harness 0.3.x（使用官方 `pluginManager` remote、`profileContext` 服务与页面 `data-*` 钩子）
 - 仅 Git 源插件需要 `git`（macOS 自带；Windows 需装 Git for Windows）
 - 支持 macOS / Windows / Linux；Windows 与 macOS 的系统代理都会被自动探测
 
@@ -109,7 +109,7 @@ page, including Git-installed plugins.
   commit on failure. The system proxy is detected on macOS and Windows.
 
 Install with `dsh plugin add github:zghoto/dsh-quick-update`, then restart DSH
-once. Requires DSH 0.2.x; `git` is only needed for Git-installed plugins.
+once. Requires DSH 0.3.x; `git` is only needed for Git-installed plugins.
 
 The Plugins page has no per-row action slot, so the controls are injected into
 its DOM using stable `data-*` attributes. A future DSH release that renames

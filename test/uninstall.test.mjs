@@ -48,6 +48,10 @@ function extract(name) {
 const removal = extract('uninstallRow');
 assert.ok(removal.includes('pluginManager().removeBundle(name)'), 'the removal must go through the Host');
 assert.ok(
+  removal.includes('answer.ok === true') && removal.includes('answer.value'),
+  'the removal must unwrap the DSH 0.3 Remote envelope',
+);
+assert.ok(
   !removal.includes('clickRefresh()'),
   'the removal must not click the page refresh: the page reloads itself when the Host reports the change',
 );

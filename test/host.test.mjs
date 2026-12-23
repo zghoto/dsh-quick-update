@@ -102,4 +102,14 @@ assert.equal(
 /* A registry spec cannot be pinned to a commit. */
 assert.equal(specAtCommit('dsh-market@1.73.20', commit), null);
 
+/* DSH 0.3: read profileContext instead of private pluginManager.profile.dir. */
+assert.ok(source.includes("ctx.get('profileContext')"), 'must use profileContext service');
+assert.ok(!source.includes('manager.profile'), 'must not touch private pluginManager.profile');
+
+/* Avoid cross-package fallback match in pnpm-lock.yaml. */
+assert.ok(!source.includes('resolution:\\\\s*\\\\{[^}]*commit:'), 'must not match arbitrary lockfile commit');
+
+/* remoteCommitOf must match the requested non-HEAD ref. */
+assert.ok(source.includes('refs/heads/${targetRef}'), 'remoteCommitOf must match requested branch ref');
+
 console.log('host half: all checks passed');

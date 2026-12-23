@@ -81,4 +81,17 @@ const enKeys = keysOf(enBlock);
 assert.deepEqual(zhKeys, enKeys, 'the Chinese and English copy must carry the same keys');
 assert.ok(zhKeys.length > 50, 'the copy must not be empty');
 
+/* DSH 0.3 contracts: PluginUpdateResult wraps ChangeResult under .result. */
+assert.ok(source.includes('const updateChangeOf = (update) =>'), 'must unwrap DSH 0.3 PluginUpdateResult');
+assert.ok(source.includes('result && result.result ? result.result : null'), 'must read inner ChangeResult');
+assert.ok(!source.includes("version.phase === 'error'"), 'DSH 0.3 VersionCheck has no error phase');
+assert.ok(source.includes("list.problem !== 'not-updatable'"), 'must distinguish refused version errors');
+assert.ok(source.includes('data-quick-update-concurrency-holder'), 'must track concurrency holder');
+assert.ok(source.includes('!toolbar.hidden'), 'must ignore hidden toolbar on other tabs');
+const removeBlock = source.slice(source.indexOf('const removeInjected = () =>'));
+const removeBody = removeBlock.slice(0, removeBlock.indexOf('\n        };'));
+assert.ok(removeBody.includes('closeBubble()'), 'removeInjected must close tooltip bubble');
+assert.ok(removeBody.includes('data-quick-update-concurrency-holder'), 'removeInjected must remove concurrency holder');
+assert.ok(removeBody.includes('data-quick-update-badge'), 'removeInjected must remove status badges');
+
 console.log('client half: all checks passed');

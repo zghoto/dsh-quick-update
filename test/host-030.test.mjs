@@ -130,5 +130,13 @@ assert.ok(
   source.includes('const waitForPageCheck = async (name, prevCheckedAt, timeoutMs) =>'),
   'page mode refresh must wait for a fresh checkedAt timestamp',
 );
+assert.ok(
+  source.includes('@keyframes qu-spin') && source.includes('button[data-qu-refreshing="yes"] svg'),
+  'refresh button icon must spin while checking',
+);
+assert.ok(
+  source.includes("after.list.problem === 'network'"),
+  'page mode refresh must retry once on transient network failure',
+);
 
 console.log('host 0.3: all checks passed');

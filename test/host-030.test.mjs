@@ -105,4 +105,26 @@ assert.ok(
   'a registry install must not be refused',
 );
 
+/* ------------------------------------------------------------------ *
+ * Native refresh is intercepted in page mode so it does not run a
+ * second serial pass, and shows done/total while checking.
+ * ------------------------------------------------------------------ */
+
+assert.ok(
+  source.includes('const paintRefreshButton = (toolbar) =>'),
+  'refresh button must show done/total progress',
+);
+assert.ok(
+  source.includes('`${refreshProgress.done}/${refreshProgress.total}`'),
+  'refresh button must format progress as done/total',
+);
+assert.ok(
+  source.includes('event.preventDefault();') && source.includes('event.stopPropagation();'),
+  'native refresh click must be intercepted in page mode',
+);
+assert.ok(
+  source.includes('const waitForPageCheck = async (name, prevCheckedAt, timeoutMs) =>'),
+  'page mode refresh must wait for a fresh checkedAt timestamp',
+);
+
 console.log('host 0.3: all checks passed');

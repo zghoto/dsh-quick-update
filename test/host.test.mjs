@@ -109,7 +109,8 @@ assert.ok(!source.includes('manager.profile'), 'must not touch private pluginMan
 /* Avoid cross-package fallback match in pnpm-lock.yaml. */
 assert.ok(!source.includes('resolution:\\\\s*\\\\{[^}]*commit:'), 'must not match arbitrary lockfile commit');
 
-/* remoteCommitOf must match the requested non-HEAD ref. */
+/* remoteCommitOf must match the requested non-HEAD ref and peel annotated tags. */
 assert.ok(source.includes('refs/heads/${targetRef}'), 'remoteCommitOf must match requested branch ref');
+assert.ok(source.includes('`${facts.ref}^{}`'), 'remoteCommitOf must request peeled annotated tag commit');
 
 console.log('host half: all checks passed');

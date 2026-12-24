@@ -35,6 +35,15 @@ const loop = applyLoop();
 /* A batch must not trigger the page's serial refresh when finished. */
 assert.ok(!loop.includes('clickRefresh();'), 'the apply loop must not trigger native serial refresh');
 
+/* Target version must be resolved BEFORE setting batch.current, otherwise
+   recordOf(name) returns 'updating' and candidateOf(name) yields undefined. */
+const targetIdx = loop.indexOf('const targetVersion = viaGit ? void 0 : candidateOf(name);');
+const currentIdx = loop.indexOf('batch = { phase: \'apply\', done: completed, total: chosen.length, current: name, name };');
+assert.ok(targetIdx !== -1 && currentIdx !== -1 && targetIdx < currentIdx,
+  'must resolve targetVersion before setting batch.current');
+assert.ok(loop.includes('updateRow(name, targetVersion)'),
+  'must pass resolved targetVersion to updateRow');
+
 /* A failed row is recorded and the loop continues. */
 assert.ok(loop.includes('failed.push'), 'a failure must be recorded');
 assert.ok(loop.includes('continue;'), 'a failure must not stop the loop');

@@ -24,12 +24,16 @@ function applyLoop() {
   const start = lines.findIndex((line) => line.includes('let completed = 0;'));
   assert.notEqual(start, -1, 'the apply loop must exist');
   let end = start;
-  while (end < lines.length && !lines[end].includes('clickRefresh();')) end += 1;
+  while (end < lines.length && !lines[end].includes('reason: failureSummary(failed),')) end += 1;
+  while (end < lines.length && !lines[end].includes('paint();')) end += 1;
   assert.notEqual(end, lines.length, 'the apply loop must end');
   return lines.slice(start, end + 1).join('\n');
 }
 
 const loop = applyLoop();
+
+/* A batch must not trigger the page's serial refresh when finished. */
+assert.ok(!loop.includes('clickRefresh();'), 'the apply loop must not trigger native serial refresh');
 
 /* A failed row is recorded and the loop continues. */
 assert.ok(loop.includes('failed.push'), 'a failure must be recorded');

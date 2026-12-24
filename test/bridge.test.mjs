@@ -62,8 +62,8 @@ function bridgeOf(entries) {
   return factory();
 }
 
-/* The page's own entry is found. */
-const first = bridgeOf("[{ options: { key: 'plugins', inject: () => face } }]");
+/* The page's own entry is found (DSH 0.3 StoredEntry puts `inject` on the entry itself). */
+const first = bridgeOf("[{ options: { key: 'plugins' }, inject: () => face }]");
 assert.ok(first.found !== null, "the page's entry must be found");
 assert.equal(first.found.actions, first.face, "the face must be the page's own");
 assert.equal(
@@ -74,7 +74,7 @@ assert.equal(
 
 /* Another occupant of the same slot is not the page. */
 assert.equal(
-  bridgeOf("[{ options: { key: 'something-else', inject: () => face } }]").found,
+  bridgeOf("[{ options: { key: 'something-else' }, inject: () => face }]").found,
   null,
   'another occupant must not be taken for the page',
 );
@@ -86,16 +86,23 @@ assert.equal(
   'an entry that keeps no face must be skipped',
 );
 
+/* An entry whose inject is wrongly nested inside options is skipped. */
+assert.equal(
+  bridgeOf("[{ options: { key: 'plugins', inject: () => face } }]").found,
+  null,
+  'options.inject is not the DSH 0.3 StoredEntry shape',
+);
+
 /* An entry whose inject throws is skipped, not fatal. */
 assert.equal(
-  bridgeOf("[{ options: { key: 'plugins', inject: () => { throw new Error('gone'); } } }]").found,
+  bridgeOf("[{ options: { key: 'plugins' }, inject: () => { throw new Error('gone'); } }]").found,
   null,
   'an entry whose face cannot be built must be skipped',
 );
 
 /* An entry whose face is incomplete is skipped. */
 assert.equal(
-  bridgeOf("[{ options: { key: 'plugins', inject: () => ({ checkVersions: () => {} }) } }]").found,
+  bridgeOf("[{ options: { key: 'plugins' }, inject: () => ({ checkVersions: () => {} }) }]").found,
   null,
   'an incomplete face must be skipped',
 );
@@ -103,7 +110,7 @@ assert.equal(
 /* An entry whose face keeps no store is skipped: the row states cannot be
    honest without the snapshot. */
 assert.equal(
-  bridgeOf("[{ options: { key: 'plugins', inject: () => ({ ...face, hooks: {} }) } }]").found,
+  bridgeOf("[{ options: { key: 'plugins' }, inject: () => ({ ...face, hooks: {} }) }]").found,
   null,
   'a face without a store must be skipped',
 );

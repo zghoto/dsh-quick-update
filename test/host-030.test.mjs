@@ -53,8 +53,12 @@ assert.ok(
   'the page registers itself in the `main` slot',
 );
 assert.ok(
-  source.includes('options.inject()'),
-  "the page's own face is the entry's inject function",
+  source.includes('entry.inject()'),
+  "the page's own face is the entry's inject function on StoredEntry",
+);
+assert.ok(
+  !source.includes('options.inject()'),
+  'DSH 0.3 StoredEntry does not put inject on entry.options',
 );
 assert.ok(
   source.includes('hooks.pluginManager'),
